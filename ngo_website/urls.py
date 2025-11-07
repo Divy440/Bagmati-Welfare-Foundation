@@ -7,6 +7,13 @@ from donations import views as donation_views
 urlpatterns = [
     # ✅ Admin Panel
     path('admin/', admin.site.urls),
+    path('', home_views.home_view, name='home'),  # ✅ Root URL
+    path('home/', home_views.home_view, name='home_page'),
+    path('donate/', include('donations.urls')),
+    path('accounts/', include('accounts.urls')),
+    path('contact-us/', include('contact.urls')),
+
+    path('', home_views.home_view, name='home'),
 
     # ✅ Language switcher (for multi-language support)
     path('i18n/', include('django.conf.urls.i18n')),
