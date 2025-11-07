@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Bagmati Welfare Foundation - Home</title>
+
+    <!-- Bootstrap (for dropdown functionality) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        /* Global Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Poppins", "Segoe UI", Arial, sans-serif;
+            color: #333;
+            background: linear-gradient(135deg, #e0f7fa, #e3f2fd);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow-x: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #007bff, #00bcd4);
+            color: white;
+            width: 100%;
+            padding: 30px 0;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 40px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            animation: fadeInDown 1.2s ease;
+        }
+
+        @keyframes fadeInDown {
+            0% { opacity: 0; transform: translateY(-50px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        p.tagline {
+            margin-top: 10px;
+            font-size: 18px;
+            font-weight: 400;
+            opacity: 0.9;
+        }
+
+        .hero {
+            margin: 50px auto;
+            max-width: 800px;
+            padding: 20px;
+            animation: fadeIn 1.5s ease;
+        }
+
+        @keyframes fadeIn {
+            0% { opacity: 0; transform: translateY(30px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero img {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+        }
+
+        .hero h2 {
+            font-size: 28px;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            color: #555;
+            font-size: 18px;
+            line-height: 1.6;
+        }
+
+        .button-container {
+            margin-top: 40px;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .btn {
+            padding: 14px 35px;
+            font-size: 18px;
+            font-weight: 600;
+            border-radius: 30px;
+            text-decoration: none;
+            color: white;
+            transition: 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #28a745, #218838);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #007bff, #0056b3);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #6c757d, #545b62);
+        }
+
+        .btn-info {
+            background: linear-gradient(135deg, #17a2b8, #117a8b);
+        }
+
+        /* 🌟 Member Dropdown Button Styling */
+        .member-btn {
+            background: linear-gradient(135deg, #ff7e5f, #feb47b);
+            color: white !important;
+            border-radius: 30px;
+            padding: 14px 35px;
+            font-weight: 600;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transition: 0.3s ease;
+        }
+
+        .member-btn:hover {
+            background: linear-gradient(135deg, #feb47b, #ff7e5f);
+            transform: translateY(-4px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+        }
+
+        .dropdown-menu {
+            border-radius: 15px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+            border: none;
+        }
+
+        .dropdown-item {
+            border-radius: 10px;
+            font-weight: 500;
+            transition: background 0.3s ease;
+        }
+
+        .dropdown-item:hover {
+            background: #ffe8d6;
+            color: #ff7e5f;
+        }
+
+        footer {
+            margin-top: 60px;
+            background-color: #f1f1f1;
+            padding: 20px 0;
+            width: 100%;
+            color: #555;
+            font-size: 14px;
+            box-shadow: 0 -2px 8px rgba(0,0,0,0.05);
+        }
+
+        @media (max-width: 600px) {
+            header h1 { font-size: 28px; }
+            .hero h2 { font-size: 22px; }
+            .btn, .member-btn { padding: 12px 25px; font-size: 16px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Bagmati Welfare Foundation</h1>
+    <p class="tagline">Empowering Lives, Spreading Smiles ❤️</p>
+</header>
+
+<section class="hero">
+    <img src="https://cdn-icons-png.flaticon.com/512/616/616408.png" alt="Foundation Logo">
+    <h2>Welcome to Bagmati Welfare Foundation</h2>
+    <p>
+        Together, we can bring hope, happiness, and better opportunities to those in need.
+        Join hands with us in making a positive change — every small act counts.
+    </p>
+
+    <div class="button-container">
+        <a href="{% url 'donation_form' %}" class="btn btn-success">💝 Donate Now</a>
+
+        <!-- 🌟 Member Dropdown -->
+        <div class="dropdown">
+            <a class="btn member-btn dropdown-toggle" href="#" id="memberDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                👤 Member
+            </a>
+            <ul class="dropdown-menu" aria-labelledby="memberDropdown">
+                <li><a class="dropdown-item" href="{% url 'accounts:login' %}">🔐 Login</a></li>
+                <li><a class="dropdown-item" href="{% url 'accounts:signup' %}">📝 Sign Up</a></li>
+            </ul>
+        </div>
+
+        <a href="{% url 'contact:contact' %}" class="btn btn-info">📞 Contact Us</a>
+    </div>
+</section>
+
+<footer>
+    <p>© 2025 Bagmati Welfare Foundation | Designed with ❤️ by Divy Prakash</p>
+</footer>
+
+<!-- Bootstrap JS (for dropdown functionality) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

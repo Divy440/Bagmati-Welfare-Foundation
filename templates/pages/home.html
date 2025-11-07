@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>NGO Website - Home</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 100px;
+            background-color: #f9f9f9;
+        }
+        h1 {
+            color: #333;
+        }
+        .button-container {
+            margin-top: 30px;
+        }
+        .btn {
+            background-color: #007bff;
+            color: white;
+            padding: 12px 25px;
+            margin: 10px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 18px;
+            transition: 0.3s;
+        }
+        .btn:hover {
+            background-color: #0056b3;
+        }
+        .donate-btn {
+            background-color: #28a745;
+        }
+        .donate-btn:hover {
+            background-color: #218838;
+        }
+    </style>
+</head>
+<body>
+    <h1>Welcome to Bagmati Welfare Foundation</h1>
+
+    <div class="button-container">
+        <a href="{% url 'donation_form' %}" class="btn btn-success">Donate Now</a>
+        <a href="{% url 'login' %}" class="btn btn-primary">Login</a>
+        <a href="{% url 'signup' %}" class="btn btn-secondary">Sign Up</a>
+        <a href="{% url 'contact-us' %}" class="btn btn-info">Contact Us</a>
+    </div>
+</body>
+</html>

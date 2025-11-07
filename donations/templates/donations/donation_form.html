@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Donate | Bagmati Welfare Foundation</title>
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: "Poppins", sans-serif;
+            background: linear-gradient(135deg, #e0f7fa, #e3f2fd);
+            color: #333;
+        }
+        header {
+            background: linear-gradient(135deg, #007bff, #00bcd4);
+            color: white;
+            text-align: center;
+            padding: 30px 0;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        header h1 {
+            margin: 0;
+            font-size: 36px;
+        }
+        .hero-section {
+            text-align: center;
+            padding: 60px 20px;
+        }
+        .hero-section img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            margin-bottom: 20px;
+        }
+        .donation-form {
+            max-width: 500px;
+            background: #fff;
+            margin: 50px auto;
+            padding: 40px 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+        .donation-form h3 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #007bff;
+            font-size: 24px;
+        }
+        label {
+            display: block;
+            text-align: left;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            margin-bottom: 20px;
+            font-size: 15px;
+        }
+        button {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #28a745, #218838);
+            color: white;
+            font-size: 17px;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+        button:hover {
+            background: linear-gradient(135deg, #218838, #1e7e34);
+        }
+        .back-home {
+            display: inline-block;
+            margin-top: 15px;
+            text-decoration: none;
+            color: #007bff;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Bagmati Welfare Foundation 💙</h1>
+</header>
+
+<section class="hero-section">
+    <img src="https://cdn-icons-png.flaticon.com/512/616/616408.png" alt="Donate Image">
+    <h2>Make a Difference Today 🙏</h2>
+    <p>Your donation empowers lives and spreads hope.</p>
+</section>
+
+<section class="donation-form">
+    <h3>Donate Now 💝</h3>
+    <form id="donationForm">
+        {% csrf_token %}
+        <label>Full Name</label>
+        <input type="text" id="donor_name" placeholder="Enter your full name" required>
+
+        <label>Email</label>
+        <input type="email" id="donor_email" placeholder="Enter your email" required>
+
+        <label>Mobile Number</label>
+        <input type="tel" id="donor_phone" placeholder="Enter your mobile number" maxlength="10" required>
+
+        <label>Donation Amount (₹)</label>
+        <input type="number" id="amount" placeholder="Enter amount" required min="1">
+
+        <label>Purpose</label>
+        <select id="donation_type" required>
+            <option value="" disabled selected>Select Purpose</option>
+            <option value="Education Support">Education Support 📚</option>
+            <option value="Medical Help">Medical Help 🏥</option>
+            <option value="Food & Shelter">Food & Shelter 🍛</option>
+            <option value="Environmental Care">Environmental Care 🌱</option>
+            <option value="Women Empowerment">Women Empowerment 👩‍🦱</option>
+            <option value="Child Welfare">Child Welfare 👶</option>
+            <option value="Disaster Relief">Disaster Relief 🚑</option>
+        </select>
+
+        <button type="submit">Proceed to Payment 💳</button>
+    </form>
+
+    <a href="{% url 'home' %}" class="back-home">← Back to Home</a>
+</section>
+
+<footer>
+    <p>© 2025 Bagmati Welfare Foundation | Designed with ❤️ by Divy Prakash</p>
+</footer>
+
+<script>
+document.getElementById("donationForm").addEventListener("submit", async function(e) {
+    e.preventDefault();
+
+    const data = {
+        donor_name: document.getElementById("donor_name").value,
+        donor_email: document.getElementById("donor_email").value,
+        donor_phone: document.getElementById("donor_phone").value,
+        amount: document.getElementById("amount").value,
+        donation_type: document.getElementById("donation_type").value,
+    };
+
+    const csrftoken = document.querySelector('[name=csrfmiddlewaretoken]').value;
+
+    // Step 1: Create Razorpay order from backend
+    const response = await fetch("{% url 'create_razorpay_order' %}", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            "X-CSRFToken": csrftoken,
+        },
+        body: JSON.stringify(data)
+    });
+
+    const orderData = await response.json();
+    if (orderData.error) {
+        alert("Error creating order: " + orderData.error);
+        return;
+    }
+
+    // Step 2: Open Razorpay Checkout
+    const options = {
+        "key": orderData.key_id,
+        "amount": orderData.amount,
+        "currency": "INR",
+        "name": "Bagmati Welfare Foundation",
+        "description": "Donation",
+        "image": "https://cdn-icons-png.flaticon.com/512/616/616408.png",
+        "order_id": orderData.order_id,
+        "handler": function (response) {
+            // Step 3: Verify payment
+            fetch("{% url 'verify_payment' %}", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "X-CSRFToken": csrftoken,
+                },
+                body: JSON.stringify({
+                    razorpay_order_id: response.razorpay_order_id,
+                    razorpay_payment_id: response.razorpay_payment_id,
+                    razorpay_signature: response.razorpay_signature,
+                    donation_pk: orderData.donation_pk
+                })
+            }).then(res => res.json())
+              .then(result => {
+                if (result.status === "Payment Verified Successfully") {
+                    window.location.href = "{% url 'donation_success' receipt_id='dummy' %}".replace("dummy", orderData.donation_pk);
+                } else {
+                    window.location.href = "{% url 'donation_failure' %}";
+                }
+            });
+        },
+        "prefill": {
+            "name": data.donor_name,
+            "email": data.donor_email,
+            "contact": data.donor_phone
+        },
+        "theme": {
+            "color": "#007bff"
+        }
+    };
+    const rzp = new Razorpay(options);
+    rzp.open();
+});
+</script>
+
+</body>
+</html>

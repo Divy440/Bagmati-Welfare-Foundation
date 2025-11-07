@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donation Failed</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #fef2f2; }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4">
+    <div class="w-full max-w-lg bg-white p-8 rounded-xl shadow-2xl border border-red-200">
+        <div class="text-center">
+            <svg class="mx-auto h-16 w-16 text-red-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <h1 class="text-3xl font-extrabold text-red-700 mt-4">Payment Failed</h1>
+            <p class="text-xl text-gray-700 mt-2">There was an issue processing your donation.</p>
+        </div>
+
+        <div class="mt-8 text-center">
+            <p class="text-gray-600">
+                We apologize for the inconvenience. This may be due to an invalid card, transaction failure, or a verification issue.
+            </p>
+            <p class="mt-4 text-sm font-medium text-red-500">
+                Please check your payment details and try again.
+            </p>
+            <a href="{% url 'donation_form' %}"
+               class="mt-6 inline-block bg-red-600 text-white py-3 px-6 rounded-lg font-semibold hover:bg-red-700 transition duration-300 shadow-md">
+                Try Donation Again
+            </a>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+      <h2>Thank you {{ donor_name }} for your donation!</h2>
+        <p>Your payment of ₹{{ amount }} was successful.</p>
+
+        <a href="{% url 'generate_receipt' donation_id %}" target="_blank" class="btn btn-success">
+             Download Receipt (PDF)
+        </a>
+</head>
+<body>
+
+</body>
+</html>

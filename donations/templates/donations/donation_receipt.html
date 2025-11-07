@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donation Successful</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f7f9fb; }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4">
+    <div class="w-full max-w-lg bg-white p-8 rounded-xl shadow-2xl border border-green-200">
+        <div class="text-center">
+            <svg class="mx-auto h-16 w-16 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <h1 class="text-3xl font-extrabold text-green-700 mt-4">Thank You!</h1>
+            <p class="text-xl text-gray-700 mt-2">Your donation was successful.</p>
+        </div>
+
+        <!-- Receipt Details (Assuming 'receipt' object is passed from view) -->
+        <div class="mt-8 border-t border-gray-200 pt-6 space-y-3">
+            <h2 class="text-xl font-semibold text-gray-800 border-b pb-2 mb-4">Donation Summary</h2>
+
+            <div class="flex justify-between text-gray-600">
+                <span class="font-medium">Receipt No. :</span>
+                <span class="text-gray-900 font-bold">{{ receipt.receipt_number }}</span>
+            </div>
+
+            <div class="flex justify-between text-gray-600">
+                <span class="font-medium">Donor Name:</span>
+                <span>{{ receipt.donation.donor_name }}</span>
+            </div>
+
+            <div class="flex justify-between text-gray-600">
+                <span class="font-medium">Amount Donated:</span>
+                <span class="text-2xl font-extrabold text-green-600">₹{{ receipt.donation.amount|floatformat:2 }}</span>
+            </div>
+
+            <div class="flex justify-between text-gray-600">
+                <span class="font-medium">Payment ID:</span>
+                <span class="truncate max-w-[200px]">{{ receipt.donation.payment_id }}</span>
+            </div>
+
+            <div class="pt-4 text-center">
+                <p class="text-sm text-gray-500 italic">This is an auto-generated receipt. A copy has been sent to {{ receipt.donation.donor_email }}.</p>
+            </div>
+        </div>
+
+    </div>
+</body>
+</html>
+<head>
+    <title>Donation Receipt</title>
+</head>
+<body>
+    <h2>Donation Receipt</h2>
+    <p><strong>Donor Name:</strong> {{ donation.name }}</p>
+    <p><strong>Amount:</strong> ₹{{ donation.amount }}</p>
+    <p><strong>Date:</strong> {{ donation.date }}</p>
+    <p>Thank you for supporting our NGO!</p>
+</body>
+</html>
